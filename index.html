@@ -1,0 +1,1155 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Alerteefy | Smart QR Sticker That Lets Your Vehicle Reach You</title>
+  <meta name="description" content="Place an Alerteefy smart QR sticker on your car or bike. Anyone can scan it to alert you instantly — your phone number stays completely private.">
+  <meta name="theme-color" content="#070a07">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Your car cannot call you. Now it can alert you.">
+  <meta property="og:description" content="A smart QR sticker that lets anyone alert you about your parked vehicle while keeping your phone number private.">
+  <meta property="og:image" content="assets/qr-banner.webp">
+  <link rel="icon" href="assets/alerteefy-logo.webp">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #070a07;
+      --bg-2: #0a0e09;
+      --surface: #11160f;
+      --surface-2: #161c13;
+      --line: rgba(255,255,255,.09);
+      --line-2: rgba(255,255,255,.15);
+      --ink: #f5f8ef;
+      --muted: #a6af9c;
+      --muted-2: #838b78;
+      --lime: #cdff3a;
+      --lime-2: #b7ed00;
+      --lime-ink: #10160a;
+      --lime-soft: rgba(205,255,58,.12);
+      --lime-line: rgba(205,255,58,.28);
+      --paper: #f5f7ef;
+      --paper-ink: #10140c;
+      --paper-muted: #5c6552;
+      --paper-line: #e0e5d5;
+      --danger: #ff7a6b;
+      --radius-sm: 14px;
+      --radius-md: 22px;
+      --radius-lg: 34px;
+      --shadow-sm: 0 14px 40px rgba(0,0,0,.35);
+      --shadow-lg: 0 40px 100px rgba(0,0,0,.55);
+      --container: min(1180px, calc(100% - 40px));
+      --ease: cubic-bezier(.2,.7,.2,1);
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+    body {
+      margin: 0;
+      color: var(--ink);
+      background: var(--bg);
+      font-family: "DM Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+      line-height: 1.6;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+    body.no-scroll { overflow: hidden; }
+    img, svg { max-width: 100%; display: block; }
+    a { color: inherit; text-decoration: none; }
+    button, input, select, textarea { font: inherit; color: inherit; }
+    button { cursor: pointer; }
+    [hidden] { display: none !important; }
+    :focus-visible { outline: 3px solid var(--lime); outline-offset: 2px; border-radius: 6px; }
+
+    .container { width: var(--container); margin-inline: auto; }
+    .section { padding: clamp(64px, 9vw, 116px) 0; }
+
+    h1, h2, h3 { margin: 0; font-family: "Manrope", sans-serif; line-height: 1.03; letter-spacing: -.04em; }
+
+    .eyebrow {
+      display: inline-flex; align-items: center; gap: 9px;
+      padding: 7px 13px 7px 11px;
+      border: 1px solid var(--lime-line);
+      border-radius: 999px;
+      background: var(--lime-soft);
+      color: var(--lime);
+      font-size: 11.5px; font-weight: 800;
+      letter-spacing: .12em; text-transform: uppercase;
+    }
+    .eyebrow::before {
+      content: ""; width: 7px; height: 7px; border-radius: 50%;
+      background: var(--lime); box-shadow: 0 0 12px var(--lime);
+    }
+    .eyebrow.on-light { color: #55760a; border-color: rgba(111,156,0,.25); background: rgba(183,237,0,.14); }
+    .eyebrow.on-light::before { box-shadow: none; }
+
+    .section-head { max-width: 760px; }
+    .section-head.center { margin-inline: auto; text-align: center; }
+    .section-head h2 { margin: 18px 0 16px; font-size: clamp(32px, 5vw, 60px); }
+    .section-head p { margin: 0; color: var(--muted); font-size: clamp(16px, 2vw, 18px); }
+
+    /* Buttons */
+    .btn {
+      min-height: 52px; padding: 0 24px;
+      display: inline-flex; align-items: center; justify-content: center; gap: 9px;
+      border: 1px solid transparent; border-radius: 999px;
+      font-weight: 800; font-size: 15px; white-space: nowrap;
+      transition: transform .18s var(--ease), box-shadow .2s var(--ease), background .2s var(--ease), border-color .2s var(--ease);
+    }
+    .btn .arrow { transition: transform .2s var(--ease); }
+    .btn:hover { transform: translateY(-2px); }
+    .btn:hover .arrow { transform: translateX(3px); }
+    .btn:active { transform: translateY(0); }
+    .btn-primary { background: var(--lime); color: var(--lime-ink); box-shadow: 0 14px 34px rgba(205,255,58,.22); }
+    .btn-primary:hover { background: #d9ff5c; box-shadow: 0 18px 44px rgba(205,255,58,.3); }
+    .btn-ghost { border-color: var(--line-2); background: rgba(255,255,255,.05); color: var(--ink); }
+    .btn-ghost:hover { background: rgba(255,255,255,.1); border-color: rgba(255,255,255,.28); }
+    .btn-dark { background: var(--paper-ink); color: #fff; }
+    .btn-dark:hover { background: #000; }
+
+    /* Announcement bar */
+    .announce {
+      display: flex; align-items: center; justify-content: center; gap: 10px;
+      padding: 9px 16px; text-align: center;
+      background: var(--lime); color: var(--lime-ink);
+      font-size: 13px; font-weight: 800; letter-spacing: .01em;
+    }
+    .announce svg { width: 15px; height: 15px; flex: 0 0 auto; }
+    .announce .dot { opacity: .5; }
+
+    /* Header */
+    .site-header {
+      position: sticky; top: 0; z-index: 60;
+      border-bottom: 1px solid transparent;
+      background: rgba(7,10,7,0);
+      transition: background .3s var(--ease), border-color .3s var(--ease), backdrop-filter .3s var(--ease);
+    }
+    .site-header.scrolled {
+      background: rgba(7,10,7,.82);
+      border-bottom-color: var(--line);
+      backdrop-filter: blur(18px);
+    }
+    .nav { min-height: 76px; display: flex; align-items: center; justify-content: space-between; gap: 22px; }
+    .brand { display: inline-flex; align-items: center; }
+    .brand img { width: 172px; height: auto; }
+    .nav-links { display: flex; align-items: center; gap: 30px; font-size: 14.5px; font-weight: 600; color: #d6dcca; }
+    .nav-links a { position: relative; padding: 4px 0; }
+    .nav-links a::after {
+      content: ""; position: absolute; left: 0; right: 100%; bottom: -3px;
+      height: 2px; background: var(--lime); border-radius: 2px; transition: right .22s var(--ease);
+    }
+    .nav-links a:hover { color: var(--ink); }
+    .nav-links a:hover::after { right: 0; }
+    .nav-actions { display: flex; align-items: center; gap: 10px; }
+
+    /* Hero */
+    .hero { position: relative; padding: clamp(40px, 6vw, 80px) 0 clamp(56px, 7vw, 90px); overflow: hidden; }
+    .hero::before {
+      content: ""; position: absolute; right: -180px; top: -200px;
+      width: 680px; height: 680px; border-radius: 50%; pointer-events: none;
+      background: radial-gradient(circle, rgba(205,255,58,.16), rgba(205,255,58,0) 66%);
+    }
+    .hero::after {
+      content: ""; position: absolute; inset: 0; opacity: .5; pointer-events: none;
+      background-image:
+        linear-gradient(rgba(255,255,255,.028) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,.028) 1px, transparent 1px);
+      background-size: 62px 62px;
+      -webkit-mask-image: linear-gradient(to bottom, #000, transparent 80%);
+      mask-image: linear-gradient(to bottom, #000, transparent 80%);
+    }
+    .hero-grid {
+      position: relative; z-index: 2;
+      display: grid; grid-template-columns: 1.05fr .95fr; align-items: center; gap: clamp(32px, 5vw, 56px);
+    }
+    .hero h1 { margin: 22px 0 22px; font-size: clamp(40px, 6.2vw, 80px); line-height: .99; letter-spacing: -.055em; }
+    .hero h1 .hl { position: relative; color: var(--lime); white-space: nowrap; }
+    .hero h1 .hl::after {
+      content: ""; position: absolute; left: 0; right: 0; bottom: 4px; height: 10px;
+      background: rgba(205,255,58,.2); border-radius: 99px; z-index: -1;
+    }
+    .hero-sub { margin: 0 0 30px; max-width: 560px; color: #c6ccbb; font-size: clamp(16px, 2.1vw, 19px); }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 28px; }
+    .hero-trust { display: flex; flex-wrap: wrap; gap: 12px 22px; color: #b3bba7; font-size: 13.5px; font-weight: 600; }
+    .hero-trust span { display: inline-flex; align-items: center; gap: 8px; }
+    .tick {
+      width: 20px; height: 20px; flex: 0 0 auto; border-radius: 50%;
+      display: grid; place-items: center;
+      background: var(--lime-soft); color: var(--lime);
+    }
+    .tick svg { width: 12px; height: 12px; }
+
+    /* Hero visual: CSS phone + sticker */
+    .hero-visual { position: relative; min-height: 560px; display: grid; place-items: center; }
+    .orbit { position: absolute; width: 520px; height: 520px; max-width: 108%; aspect-ratio: 1; border: 1px solid rgba(205,255,58,.14); border-radius: 50%; }
+    .orbit::before, .orbit::after { content: ""; position: absolute; inset: 54px; border: 1px solid rgba(205,255,58,.1); border-radius: 50%; }
+    .orbit::after { inset: 112px; }
+    .phone {
+      position: relative; z-index: 3; width: min(300px, 74vw); aspect-ratio: 300 / 610;
+      padding: 11px; border-radius: 46px;
+      background: linear-gradient(150deg, #565c50, #10130e 24%, #1d211a 76%, #5b6250);
+      box-shadow: 0 44px 100px rgba(0,0,0,.6); transform: rotate(4deg);
+    }
+    .screen {
+      height: 100%; border-radius: 36px; overflow: hidden; position: relative;
+      background: linear-gradient(180deg, #12160e, #080b07);
+      border: 1px solid rgba(255,255,255,.12);
+    }
+    .notch { position: absolute; z-index: 5; top: 12px; left: 50%; transform: translateX(-50%); width: 96px; height: 24px; border-radius: 999px; background: #020302; }
+    .app-head { padding: 52px 20px 14px; display: flex; align-items: center; justify-content: space-between; }
+    .app-brand { display: inline-flex; align-items: center; gap: 8px; font-weight: 800; font-size: 14px; }
+    .app-logo { width: 26px; height: 26px; border-radius: 9px; background: var(--lime); color: var(--lime-ink); display: grid; place-items: center; font-family: "Manrope"; font-weight: 800; font-size: 14px; }
+    .app-live { display: inline-flex; align-items: center; gap: 6px; font-size: 10px; font-weight: 700; color: var(--lime); }
+    .app-live::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--lime); box-shadow: 0 0 10px var(--lime); animation: pulse 1.8s var(--ease) infinite; }
+    @keyframes pulse { 0%,100% { opacity: 1; } 50% { opacity: .3; } }
+    .alert-card { margin: 12px 16px; padding: 20px 16px 18px; border-radius: 22px; color: #111; background: linear-gradient(150deg, var(--lime), #baf000); box-shadow: 0 18px 44px rgba(205,255,58,.14); }
+    .alert-ico { width: 48px; height: 48px; border-radius: 15px; background: #111; color: var(--lime); display: grid; place-items: center; margin-bottom: 26px; }
+    .alert-ico svg { width: 24px; height: 24px; }
+    .alert-card small { font-size: 10px; font-weight: 800; letter-spacing: .09em; text-transform: uppercase; opacity: .6; }
+    .alert-card h4 { margin: 6px 0 6px; font-size: 21px; line-height: 1.08; letter-spacing: -.03em; }
+    .alert-card p { margin: 0 0 16px; font-size: 12px; color: #232; }
+    .alert-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 7px; }
+    .alert-actions span { padding: 9px 6px; border-radius: 11px; text-align: center; font-size: 11.5px; font-weight: 800; background: rgba(0,0,0,.1); }
+    .app-list { padding: 6px 16px; }
+    .app-list h5 { margin: 0 0 9px; font-size: 12px; font-weight: 700; color: #9aa290; font-family: "DM Sans"; letter-spacing: 0; }
+    .list-item { display: flex; align-items: center; gap: 11px; padding: 11px; margin-bottom: 8px; border-radius: 14px; background: rgba(255,255,255,.05); border: 1px solid rgba(255,255,255,.06); }
+    .list-ico { width: 32px; height: 32px; flex: 0 0 auto; border-radius: 10px; background: var(--lime-soft); color: var(--lime); display: grid; place-items: center; }
+    .list-ico svg { width: 16px; height: 16px; }
+    .list-item b { display: block; font-size: 11.5px; font-weight: 700; }
+    .list-item small { display: block; font-size: 9.5px; color: #8b9380; }
+    .sticker-float {
+      position: absolute; z-index: 6; right: -6px; bottom: 46px; width: 190px;
+      padding: 13px; border-radius: 22px; transform: rotate(-8deg);
+      background: #11150d; border: 1px solid rgba(255,255,255,.12); box-shadow: var(--shadow-lg);
+    }
+    .sticker {
+      aspect-ratio: 1; display: grid; place-items: center; text-align: center; gap: 5px;
+      padding: 16px; border-radius: 50%; border: 7px solid #0d1009;
+      background: var(--lime); color: var(--lime-ink); box-shadow: inset 0 0 0 2px var(--lime);
+    }
+    .sticker strong { font-family: "Manrope"; font-size: 15px; line-height: 1; }
+    .sticker em { font-size: 7px; font-weight: 800; font-style: normal; letter-spacing: .04em; }
+    .qr { width: 62px; height: 62px; display: grid; grid-template-columns: repeat(7, 1fr); gap: 2px; padding: 5px; background: #fff; border-radius: 4px; }
+    .qr i { background: #111; border-radius: 1px; }
+    .qr i:nth-child(3n), .qr i:nth-child(5n) { background: #fff; }
+    .qr i:nth-child(7n+1) { background: #111; }
+    .scan-chip {
+      position: absolute; z-index: 6; left: -18px; top: 70px;
+      padding: 12px 15px; border-radius: 15px; font-size: 12px; font-weight: 800; color: #eaf1db;
+      background: rgba(18,22,13,.9); border: 1px solid var(--lime-line); backdrop-filter: blur(12px); box-shadow: var(--shadow-sm);
+    }
+    .scan-chip b { color: var(--lime); }
+
+    /* Value strip */
+    .value-strip { border-block: 1px solid var(--line); background: var(--bg-2); }
+    .value-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; padding: 22px 0; }
+    .value-cell { display: flex; align-items: center; justify-content: center; gap: 11px; text-align: center; color: #c3cab6; font-size: 14px; font-weight: 700; }
+    .value-cell .vi { width: 34px; height: 34px; flex: 0 0 auto; border-radius: 11px; background: var(--lime-soft); color: var(--lime); display: grid; place-items: center; }
+    .value-cell .vi svg { width: 18px; height: 18px; }
+
+    /* Problem */
+    .problem-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-top: 48px; }
+    .p-card {
+      padding: 26px; border-radius: var(--radius-md); background: var(--surface); border: 1px solid var(--line);
+      transition: transform .22s var(--ease), border-color .22s var(--ease), background .22s var(--ease);
+    }
+    .p-card:hover { transform: translateY(-4px); border-color: var(--lime-line); background: var(--surface-2); }
+    .p-ico { width: 50px; height: 50px; margin-bottom: 40px; border-radius: 14px; background: var(--lime); color: var(--lime-ink); display: grid; place-items: center; }
+    .p-ico svg { width: 25px; height: 25px; }
+    .p-card h3 { font-size: 20px; margin-bottom: 8px; letter-spacing: -.03em; }
+    .p-card p { margin: 0; color: var(--muted); font-size: 14.5px; }
+    .solution-banner {
+      position: relative; overflow: hidden; margin-top: 16px;
+      display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 26px;
+      padding: 30px 34px; border-radius: var(--radius-md);
+      background: linear-gradient(140deg, #182015, #0d120c); border: 1px solid var(--lime-line);
+    }
+    .solution-banner::after { content: ""; position: absolute; right: -100px; top: -120px; width: 280px; height: 280px; border-radius: 50%; background: var(--lime); filter: blur(90px); opacity: .16; }
+    .solution-banner h3 { position: relative; font-size: clamp(22px, 3vw, 30px); margin-bottom: 6px; }
+    .solution-banner p { position: relative; margin: 0; color: var(--muted); }
+    .solution-banner .badge { position: relative; z-index: 2; padding: 13px 18px; border-radius: 999px; white-space: nowrap; font-weight: 800; color: var(--lime); background: var(--lime-soft); border: 1px solid var(--lime-line); }
+
+    /* How */
+    .how-section { background: var(--bg-2); }
+    .steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; margin-top: 48px; }
+    .step {
+      position: relative; overflow: hidden; padding: 30px; min-height: 300px;
+      border-radius: var(--radius-md); background: var(--surface); border: 1px solid var(--line);
+    }
+    .step::after { content: ""; position: absolute; right: -40px; top: -40px; width: 150px; height: 150px; border: 1px solid rgba(205,255,58,.12); border-radius: 50%; box-shadow: 0 0 0 24px rgba(205,255,58,.02); }
+    .step-no { width: 46px; height: 46px; margin-bottom: 66px; border-radius: 14px; background: var(--lime); color: var(--lime-ink); display: grid; place-items: center; font-family: "Manrope"; font-weight: 800; font-size: 18px; }
+    .step h3 { font-size: 22px; margin-bottom: 9px; letter-spacing: -.03em; }
+    .step p { margin: 0; color: var(--muted); font-size: 14.5px; }
+
+    /* Use cases */
+    .usecases { display: grid; grid-template-columns: 1.25fr .75fr; gap: 18px; }
+    .uc-main {
+      position: relative; overflow: hidden; min-height: 500px; padding: 40px;
+      border-radius: var(--radius-lg); border: 1px solid var(--line);
+      background: linear-gradient(150deg, #171d13, #0b0f0a);
+    }
+    .uc-main .eyebrow, .uc-main h3, .uc-main p { position: relative; z-index: 3; }
+    .uc-main h3 { max-width: 520px; margin: 14px 0 14px; font-size: clamp(28px, 3.6vw, 44px); }
+    .uc-main > p { max-width: 460px; margin: 0; color: var(--muted); font-size: 16px; }
+    .car-scene { position: absolute; left: 0; right: 0; bottom: 0; height: 250px; z-index: 1; background: linear-gradient(to top, rgba(205,255,58,.12), transparent); }
+    .road { position: absolute; left: -5%; right: -5%; bottom: 24px; height: 110px; background: #1c221a; border-top: 1px solid rgba(255,255,255,.1); transform: perspective(340px) rotateX(47deg); }
+    .road::before { content: ""; position: absolute; left: 5%; right: 5%; top: 52%; height: 4px; background: repeating-linear-gradient(90deg, var(--lime) 0 52px, transparent 52px 92px); }
+    .car { position: absolute; right: 48px; bottom: 84px; width: 280px; height: 98px; border-radius: 66px 86px 26px 24px; background: linear-gradient(160deg, #f3f5ee, #8d958a); box-shadow: 0 18px 30px rgba(0,0,0,.42); }
+    .car::before { content: ""; position: absolute; left: 64px; top: -40px; width: 138px; height: 66px; border-radius: 48px 48px 0 0; background: #aeb5aa; clip-path: polygon(20% 0, 78% 0, 100% 100%, 0 100%); }
+    .car::after { content: ""; position: absolute; left: 52px; right: 44px; top: -26px; height: 44px; background: #20271f; clip-path: polygon(14% 0, 80% 0, 100% 100%, 0 100%); }
+    .wheel { position: absolute; bottom: -18px; width: 52px; height: 52px; border: 8px solid #3d4439; border-radius: 50%; background: #0b0f0c; }
+    .wheel.one { left: 40px; } .wheel.two { right: 40px; }
+    .car-tag { position: absolute; top: 20px; right: 16px; width: 28px; height: 28px; border: 4px solid #0b0f0c; border-radius: 50%; background: var(--lime); }
+    .uc-side { display: grid; grid-template-rows: 1fr 1fr; gap: 18px; }
+    .mini-case { padding: 28px; border-radius: var(--radius-md); background: var(--surface); border: 1px solid var(--line); }
+    .mini-case .mc-ico { width: 44px; height: 44px; margin-bottom: 34px; border-radius: 13px; background: var(--lime-soft); color: var(--lime); display: grid; place-items: center; }
+    .mini-case .mc-ico svg { width: 22px; height: 22px; }
+    .mini-case h3 { font-size: 21px; margin-bottom: 7px; letter-spacing: -.03em; }
+    .mini-case p { margin: 0; color: var(--muted); font-size: 14px; }
+
+    /* Privacy */
+    .privacy-section { background: var(--bg-2); }
+    .privacy { display: grid; grid-template-columns: .85fr 1.15fr; gap: clamp(32px, 5vw, 60px); align-items: center; }
+    .shield-wrap { position: relative; min-height: 420px; display: grid; place-items: center; }
+    .shield-wrap::before { content: ""; position: absolute; width: 320px; height: 320px; max-width: 90%; aspect-ratio: 1; border-radius: 50%; background: var(--lime); filter: blur(90px); opacity: .16; }
+    .shield { position: relative; width: 250px; height: 296px; max-width: 62vw; display: grid; place-items: center; color: var(--lime-ink); background: var(--lime); clip-path: polygon(50% 0, 92% 16%, 88% 66%, 50% 100%, 12% 66%, 8% 16%); }
+    .shield-inner { width: 76%; height: 78%; display: grid; place-items: center; color: var(--lime); background: #0b0f0a; clip-path: inherit; }
+    .shield-inner svg { width: 46%; height: 46%; }
+    .privacy-copy h2 { font-size: clamp(30px, 4.4vw, 56px); margin: 16px 0; }
+    .privacy-copy > p { color: var(--muted); font-size: 17px; margin: 0; }
+    .check-list { display: grid; gap: 16px; margin-top: 26px; }
+    .check-item { display: grid; grid-template-columns: 24px 1fr; gap: 12px; }
+    .check-item .tick { width: 24px; height: 24px; }
+    .check-item .tick svg { width: 13px; height: 13px; }
+    .check-item b { display: block; }
+    .check-item small { display: block; margin-top: 2px; color: var(--muted-2); font-size: 13.5px; }
+
+    /* Proof stats */
+    .proof-band { border-block: 1px solid var(--line); background: var(--bg); }
+    .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; }
+    .stat { text-align: center; padding: 8px; }
+    .stat b { display: block; font-family: "Manrope"; font-weight: 800; font-size: clamp(30px, 4vw, 46px); letter-spacing: -.05em; color: var(--lime); }
+    .stat span { display: block; margin-top: 6px; color: var(--muted); font-size: 13.5px; font-weight: 600; }
+    .quote { max-width: 760px; margin: 44px auto 0; text-align: center; }
+    .quote p { font-family: "Manrope"; font-weight: 700; font-size: clamp(20px, 2.6vw, 28px); letter-spacing: -.03em; line-height: 1.3; margin: 0 0 18px; }
+    .quote .stars { color: var(--lime); letter-spacing: 3px; font-size: 15px; }
+    .quote cite { display: block; margin-top: 12px; font-style: normal; color: var(--muted); font-size: 14px; }
+
+    /* Order / conversion section (light-on-lime for focus) */
+    .order-section { background: var(--lime); color: var(--paper-ink); }
+    .order-grid { display: grid; grid-template-columns: .82fr 1.18fr; gap: clamp(28px, 4vw, 44px); align-items: start; }
+    .order-copy { position: sticky; top: 96px; }
+    .order-copy h2 { font-size: clamp(32px, 4.6vw, 56px); margin: 14px 0 14px; }
+    .order-copy > p { color: #35450e; font-size: 17px; margin: 0 0 24px; }
+    .order-benefits { display: grid; gap: 12px; }
+    .order-benefits li { display: flex; align-items: center; gap: 11px; list-style: none; font-weight: 600; color: #223006; }
+    .order-benefits .tick { background: rgba(16,22,10,.12); color: var(--lime-ink); }
+    .order-benefits .tick svg { width: 12px; height: 12px; }
+    .product-card { margin-top: 26px; padding: 22px; border-radius: var(--radius-md); background: #0c1008; color: var(--ink); box-shadow: 0 30px 70px rgba(50,64,0,.3); }
+    .product-visual { position: relative; aspect-ratio: 16 / 10; border-radius: 16px; overflow: hidden; background: #101610; margin-bottom: 16px; }
+    .product-visual img { width: 100%; height: 100%; object-fit: cover; }
+    .product-visual .pop { position: absolute; top: 10px; left: 10px; padding: 6px 10px; border-radius: 999px; background: var(--lime); color: var(--lime-ink); font-size: 10px; font-weight: 800; text-transform: uppercase; letter-spacing: .05em; }
+    .product-card .pc-title { font-family: "Manrope"; font-weight: 700; font-size: 20px; letter-spacing: -.03em; }
+    .product-card .pc-sub { color: var(--muted); font-size: 13.5px; margin: 4px 0 16px; }
+    .pc-row { display: flex; align-items: baseline; justify-content: space-between; padding-top: 14px; border-top: 1px solid var(--line); }
+    .pc-price { font-family: "Manrope"; font-weight: 800; font-size: 30px; letter-spacing: -.04em; }
+    .pc-price small { font-size: 12px; font-weight: 600; color: var(--muted); }
+    .pc-tag { font-size: 11px; font-weight: 800; color: var(--lime); background: var(--lime-soft); border: 1px solid var(--lime-line); padding: 6px 10px; border-radius: 999px; }
+
+    .form-card { background: #fff; color: var(--paper-ink); border-radius: var(--radius-lg); padding: clamp(22px, 3vw, 34px); box-shadow: 0 30px 80px rgba(50,64,0,.22); }
+    .tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; padding: 6px; background: #eef3df; border-radius: 15px; margin-bottom: 24px; }
+    .tab { min-height: 50px; border: 0; border-radius: 11px; background: transparent; color: #5f6a3f; font-weight: 800; font-size: 14.5px; transition: background .2s var(--ease), color .2s var(--ease), box-shadow .2s var(--ease); }
+    .tab[aria-selected="true"] { background: var(--paper-ink); color: #fff; box-shadow: 0 8px 18px rgba(0,0,0,.14); }
+
+    .product-top { display: grid; grid-template-columns: 120px 1fr; gap: 18px; align-items: center; margin-bottom: 22px; }
+    .pt-visual { aspect-ratio: 1; border-radius: 16px; overflow: hidden; background: #101610; position: relative; }
+    .pt-visual img { width: 100%; height: 100%; object-fit: cover; }
+    .pt-meta small { color: #55760a; font-weight: 800; font-size: 11px; letter-spacing: .07em; text-transform: uppercase; }
+    .pt-meta h3 { font-size: 24px; margin: 6px 0 8px; letter-spacing: -.03em; }
+    .pt-meta .unit { font-family: "Manrope"; font-weight: 800; font-size: 32px; letter-spacing: -.04em; }
+    .pt-meta .unit-note { color: var(--paper-muted); font-size: 12.5px; }
+
+    .field-label { display: block; margin-bottom: 9px; font-size: 11.5px; font-weight: 800; letter-spacing: .05em; text-transform: uppercase; color: #3a4128; }
+    .options { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+    .opt {
+      min-height: 58px; padding: 8px; border: 1.5px solid var(--paper-line); border-radius: 14px; background: #fafcf5;
+      color: var(--paper-ink); font-weight: 700; font-size: 14px; display: grid; place-items: center; line-height: 1.15; text-align: center;
+      transition: border-color .18s var(--ease), background .18s var(--ease), color .18s var(--ease);
+    }
+    .opt small { display: block; font-size: 11px; font-weight: 600; color: var(--paper-muted); margin-top: 2px; }
+    .opt.active { border-color: var(--paper-ink); background: var(--paper-ink); color: #fff; }
+    .opt.active small { color: #cdd6b6; }
+    .order-controls { margin-top: 22px; display: flex; align-items: end; justify-content: space-between; gap: 18px; }
+    .qty { display: grid; grid-template-columns: 46px 52px 46px; align-items: center; border: 1.5px solid var(--paper-line); border-radius: 14px; overflow: hidden; background: #fafcf5; }
+    .qty button { height: 48px; border: 0; background: transparent; font-size: 22px; font-weight: 700; color: var(--paper-ink); }
+    .qty button:hover { background: #eef3df; }
+    .qty output { text-align: center; font-family: "Manrope"; font-weight: 800; font-size: 17px; font-variant-numeric: tabular-nums; }
+    .order-total { text-align: right; }
+    .order-total small { display: block; color: var(--paper-muted); font-size: 12px; }
+    .order-total strong { font-family: "Manrope"; font-weight: 800; font-size: 24px; font-variant-numeric: tabular-nums; }
+    .wide { width: 100%; margin-top: 22px; }
+    .secure-note { margin: 12px 0 0; text-align: center; color: var(--paper-muted); font-size: 11.5px; }
+    .secure-note svg { width: 12px; height: 12px; vertical-align: -2px; margin-right: 4px; }
+
+    .bulk-head { display: grid; grid-template-columns: 1fr auto; gap: 18px; align-items: center; margin-bottom: 22px; padding-bottom: 20px; border-bottom: 1px solid var(--paper-line); }
+    .bulk-head h3 { font-size: 24px; margin-bottom: 6px; letter-spacing: -.03em; }
+    .bulk-head p { margin: 0; color: var(--paper-muted); font-size: 14px; }
+    .bulk-badge { padding: 11px 14px; border-radius: 13px; background: #eef3df; color: #4d6b00; font-size: 12px; font-weight: 800; text-align: center; white-space: nowrap; }
+    .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; }
+    .field.full { grid-column: 1 / -1; }
+    .field label { display: block; margin: 0 0 7px; font-size: 12px; font-weight: 800; color: #3a4128; }
+    .field label .req { color: #b23b2c; }
+    input, select, textarea {
+      width: 100%; min-height: 50px; padding: 13px 14px; font-size: 16px;
+      border: 1.5px solid var(--paper-line); border-radius: 13px; background: #fafcf5; color: var(--paper-ink); outline: none;
+      transition: border-color .18s var(--ease), box-shadow .18s var(--ease);
+    }
+    textarea { min-height: 104px; resize: vertical; }
+    input::placeholder, textarea::placeholder { color: #9aa287; }
+    input:focus, select:focus, textarea:focus { border-color: #8da900; box-shadow: 0 0 0 4px rgba(178,218,0,.16); }
+    input.invalid, textarea.invalid, select.invalid { border-color: #d9534f; }
+    input.invalid:focus, textarea.invalid:focus, select.invalid:focus { border-color: #d9534f; box-shadow: 0 0 0 4px rgba(217,83,79,.16); }
+
+    /* App section */
+    .app-section { background: var(--bg); }
+    .app-card {
+      display: grid; grid-template-columns: 1fr 1.05fr; align-items: center; overflow: hidden;
+      border-radius: var(--radius-lg); border: 1px solid var(--line);
+      background: radial-gradient(circle at 78% 50%, rgba(205,255,58,.14), transparent 40%), var(--surface);
+    }
+    .app-copy { padding: clamp(32px, 5vw, 60px); }
+    .app-copy h2 { font-size: clamp(30px, 4.4vw, 54px); margin: 16px 0; }
+    .app-copy > p { color: var(--muted); font-size: 17px; margin: 0; }
+    .app-links { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 26px; }
+    .store-btn { display: inline-flex; align-items: center; gap: 10px; min-height: 54px; padding: 0 20px; border-radius: 14px; border: 1px solid var(--line-2); background: rgba(255,255,255,.05); font-weight: 700; transition: background .2s var(--ease), transform .18s var(--ease); }
+    .store-btn:hover { background: rgba(255,255,255,.1); transform: translateY(-2px); }
+    .store-btn svg { width: 24px; height: 24px; flex: 0 0 auto; }
+    .store-btn small { display: block; font-size: 10px; color: var(--muted); font-weight: 600; }
+    .store-btn b { font-size: 15px; font-family: "Manrope"; }
+    .app-visual { align-self: stretch; min-height: 360px; position: relative; overflow: hidden; }
+    .app-visual img { width: 100%; height: 100%; object-fit: cover; object-position: left center; }
+
+    /* FAQ */
+    .faq-grid { display: grid; grid-template-columns: .8fr 1.2fr; gap: clamp(28px, 5vw, 68px); align-items: start; }
+    .faq-intro { position: sticky; top: 96px; }
+    .faq-intro h2 { font-size: clamp(30px, 4.4vw, 54px); margin: 16px 0; }
+    .faq-intro p { color: var(--muted); margin: 0; }
+    .faq-list { border-top: 1px solid var(--line); }
+    details { border-bottom: 1px solid var(--line); }
+    summary { display: flex; align-items: center; justify-content: space-between; gap: 20px; padding: 22px 0; list-style: none; cursor: pointer; font-weight: 700; font-size: 17.5px; }
+    summary::-webkit-details-marker { display: none; }
+    summary .ic { flex: 0 0 auto; width: 26px; height: 26px; position: relative; }
+    summary .ic::before, summary .ic::after { content: ""; position: absolute; background: var(--lime); border-radius: 2px; transition: transform .2s var(--ease), opacity .2s var(--ease); }
+    summary .ic::before { top: 12px; left: 5px; right: 5px; height: 2px; }
+    summary .ic::after { left: 12px; top: 5px; bottom: 5px; width: 2px; }
+    details[open] summary .ic::after { transform: scaleY(0); opacity: 0; }
+    details p { margin: 0 40px 22px 0; color: var(--muted); }
+
+    /* Final CTA */
+    .final-cta { position: relative; overflow: hidden; padding: clamp(64px, 9vw, 110px) 0; text-align: center; background: var(--bg-2); }
+    .final-cta::before { content: ""; position: absolute; left: 50%; top: -160px; transform: translateX(-50%); width: 620px; height: 620px; max-width: 120%; border-radius: 50%; background: radial-gradient(circle, rgba(205,255,58,.14), transparent 66%); pointer-events: none; }
+    .final-cta .container { position: relative; max-width: 820px; }
+    .final-cta h2 { font-size: clamp(34px, 5.4vw, 64px); letter-spacing: -.055em; margin-bottom: 18px; }
+    .final-cta p { max-width: 560px; margin: 0 auto 28px; color: var(--muted); font-size: 18px; }
+    .final-actions { display: flex; justify-content: center; flex-wrap: wrap; gap: 12px; }
+
+    /* Footer */
+    footer { padding: 52px 0 30px; border-top: 1px solid var(--line); background: var(--bg); color: var(--muted); }
+    .footer-top { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: 30px; }
+    .footer-top .brand img { width: 160px; }
+    .footer-links { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 12px 24px; font-size: 14px; }
+    .footer-links a:hover { color: var(--lime); }
+    .footer-bottom { margin-top: 28px; padding-top: 20px; border-top: 1px solid var(--line); display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; color: var(--muted-2); font-size: 12.5px; }
+
+    /* Mobile sticky CTA */
+    .mobile-bar { display: none; }
+
+    /* Toast */
+    .toast {
+      position: fixed; left: 50%; bottom: 22px; transform: translate(-50%, 180%); z-index: 130;
+      width: min(420px, calc(100% - 28px)); padding: 15px 18px; border-radius: 16px;
+      background: var(--surface-2); color: var(--ink); border: 1px solid var(--lime-line); box-shadow: var(--shadow-lg);
+      font-size: 14px; font-weight: 600; display: flex; align-items: center; gap: 12px;
+      opacity: 0; pointer-events: none; transition: transform .32s var(--ease), opacity .25s var(--ease);
+    }
+    .toast.show { opacity: 1; pointer-events: auto; transform: translate(-50%, 0); }
+    .toast .ti { flex: 0 0 auto; width: 30px; height: 30px; border-radius: 50%; background: var(--lime); color: var(--lime-ink); display: grid; place-items: center; }
+    .toast .ti svg { width: 16px; height: 16px; }
+
+    /* Modal */
+    .modal { position: fixed; inset: 0; z-index: 140; display: none; place-items: center; padding: 18px; background: rgba(4,7,4,.72); backdrop-filter: blur(8px); }
+    .modal.open { display: grid; animation: fade .2s var(--ease); }
+    @keyframes fade { from { opacity: 0; } to { opacity: 1; } }
+    .modal-card {
+      width: min(560px, 100%); max-height: calc(100dvh - 32px); overflow: auto;
+      background: #fff; color: var(--paper-ink); border-radius: var(--radius-lg); padding: clamp(22px, 3vw, 32px);
+      box-shadow: var(--shadow-lg); animation: pop .25s var(--ease);
+    }
+    @keyframes pop { from { transform: translateY(16px) scale(.98); opacity: 0; } to { transform: none; opacity: 1; } }
+    .modal-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 18px; }
+    .modal-head h3 { font-size: 25px; margin-bottom: 5px; letter-spacing: -.03em; }
+    .modal-head p { margin: 0; color: var(--paper-muted); font-size: 14px; }
+    .modal-close { flex: 0 0 auto; width: 42px; height: 42px; border: 1.5px solid var(--paper-line); border-radius: 50%; background: #f6f9ef; font-size: 20px; display: grid; place-items: center; }
+    .modal-close:hover { background: #eef3df; }
+    .order-summary { margin: 22px 0; padding: 16px; display: flex; align-items: center; justify-content: space-between; gap: 18px; border-radius: 15px; background: #eef3df; }
+    .order-summary small { display: block; color: var(--paper-muted); font-size: 12px; }
+    .order-summary b { font-family: "Manrope"; font-weight: 700; }
+    .order-summary .os-price { font-family: "Manrope"; font-weight: 800; font-size: 24px; font-variant-numeric: tabular-nums; }
+
+    /* Reveal animation */
+    .reveal { opacity: 0; transform: translateY(20px); transition: opacity .6s var(--ease), transform .6s var(--ease); }
+    .reveal.in { opacity: 1; transform: none; }
+
+    /* ---------- Responsive ---------- */
+    @media (max-width: 980px) {
+      .nav-links { display: none; }
+      .hero-grid, .privacy, .order-grid, .app-card, .faq-grid { grid-template-columns: 1fr; }
+      .hero-copy { text-align: center; }
+      .hero-sub { margin-inline: auto; }
+      .hero-actions, .hero-trust { justify-content: center; }
+      .hero-visual { min-height: 540px; order: 2; }
+      .value-row { grid-template-columns: 1fr 1fr; gap: 18px; }
+      .problem-grid { grid-template-columns: 1fr 1fr; }
+      .steps { grid-template-columns: 1fr; }
+      .usecases { grid-template-columns: 1fr; }
+      .uc-side { grid-template-rows: none; grid-template-columns: 1fr 1fr; }
+      .order-copy, .faq-intro { position: static; }
+      .stats { grid-template-columns: 1fr 1fr; gap: 26px 18px; }
+      .app-visual { order: 2; min-height: 320px; }
+      .footer-top { grid-template-columns: 1fr; gap: 24px; }
+      .footer-links { justify-content: flex-start; }
+    }
+    @media (max-width: 620px) {
+      :root { --container: min(100% - 28px, 1180px); }
+      .announce { font-size: 11.5px; gap: 7px; }
+      .announce .hide-xs { display: none; }
+      .nav { min-height: 64px; }
+      .brand img { width: 150px; }
+      .nav-actions .btn-ghost { display: none; }
+      .hero { padding-top: 30px; }
+      .hero h1 { font-size: clamp(38px, 12vw, 52px); }
+      .hero h1 .hl { white-space: normal; }
+      .hero-actions .btn { width: 100%; }
+      .hero-trust { gap: 9px 16px; font-size: 12.5px; }
+      .hero-visual { min-height: 480px; }
+      .scan-chip { left: -6px; top: 44px; font-size: 11px; padding: 10px 12px; }
+      .sticker-float { right: -4px; bottom: 30px; width: 150px; }
+      .problem-grid { grid-template-columns: 1fr; }
+      .p-ico { margin-bottom: 28px; }
+      .solution-banner { grid-template-columns: 1fr; padding: 26px; }
+      .solution-banner .badge { justify-self: start; }
+      .step { min-height: 0; }
+      .step-no { margin-bottom: 44px; }
+      .uc-main { min-height: 470px; padding: 28px; }
+      .uc-side { grid-template-columns: 1fr; }
+      .car { right: 12px; width: 232px; height: 84px; }
+      .car::before { left: 52px; top: -34px; width: 116px; height: 56px; }
+      .car::after { left: 44px; right: 36px; top: -22px; height: 38px; }
+      .wheel { width: 46px; height: 46px; border-width: 7px; }
+      .stats { grid-template-columns: 1fr 1fr; }
+      .product-top { grid-template-columns: 96px 1fr; gap: 14px; }
+      .options { grid-template-columns: 1fr; }
+      .opt { min-height: 50px; }
+      .form-grid { grid-template-columns: 1fr; }
+      .field.full { grid-column: auto; }
+      .bulk-head { grid-template-columns: 1fr; }
+      .bulk-badge { justify-self: start; }
+      .app-links { gap: 10px; }
+      .store-btn { flex: 1 1 auto; }
+      footer { padding-bottom: 108px; }
+      .footer-bottom { flex-direction: column; }
+      .mobile-bar {
+        position: fixed; z-index: 90; left: 10px; right: 10px; bottom: calc(10px + env(safe-area-inset-bottom));
+        display: grid; grid-template-columns: 1fr 1.3fr; gap: 8px; padding: 8px;
+        border-radius: 18px; border: 1px solid var(--line-2);
+        background: rgba(10,14,9,.94); backdrop-filter: blur(16px); box-shadow: var(--shadow-lg);
+      }
+      .mobile-bar .btn { min-height: 48px; padding: 0 12px; font-size: 14px; }
+      .toast { bottom: calc(84px + env(safe-area-inset-bottom)); }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { transition: none !important; animation: none !important; }
+      .reveal { opacity: 1; transform: none; }
+    }
+  </style>
+</head>
+<body>
+  <!-- Announcement bar -->
+  <div class="announce">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2 3 7v6c0 5 4 8 9 9 5-1 9-4 9-9V7l-9-5Z"/><path d="m9 12 2 2 4-4"/></svg>
+    <span>Your phone number stays 100% private<span class="hide-xs"> — people alert you, never see your number</span></span>
+  </div>
+
+  <!-- Header -->
+  <header class="site-header" id="siteHeader">
+    <div class="container nav">
+      <a class="brand" href="#top" aria-label="Alerteefy home">
+        <img src="assets/alerteefy-logo.webp" width="256" height="75" alt="Alerteefy">
+      </a>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="#why">Why Alerteefy</a>
+        <a href="#how">How it works</a>
+        <a href="#uses">Use cases</a>
+        <a href="#faq">FAQ</a>
+      </nav>
+      <div class="nav-actions">
+        <a class="btn btn-ghost" href="#order" data-open-tab="bulk">Bulk enquiry</a>
+        <a class="btn btn-primary" href="#order" data-open-tab="order">Order now <span class="arrow" aria-hidden="true">→</span></a>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Hero -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="hero-copy reveal">
+          <span class="eyebrow">Smart QR protection for your vehicle</span>
+          <h1>Your car can’t call you.<br><span class="hl">Now it can alert you.</span></h1>
+          <p class="hero-sub">Stick an Alerteefy smart QR tag on your car or bike. If it’s blocking someone, has its lights on, is damaged, or is being towed — anyone can scan it and alert you in seconds. Your number stays private.</p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#order" data-open-tab="order">Order your sticker — ₹499 <span class="arrow" aria-hidden="true">→</span></a>
+            <a class="btn btn-ghost" href="#how">See how it works</a>
+          </div>
+          <div class="hero-trust">
+            <span><i class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5 9-11"/></svg></i>Number stays private</span>
+            <span><i class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5 9-11"/></svg></i>Scans with any phone camera</span>
+            <span><i class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5 9-11"/></svg></i>Instant alerts</span>
+          </div>
+        </div>
+
+        <div class="hero-visual reveal" aria-label="Alerteefy app showing a live vehicle alert and QR sticker">
+          <div class="orbit" aria-hidden="true"></div>
+          <div class="scan-chip" aria-hidden="true"><b>QR scanned</b><br>Owner alerted privately</div>
+          <div class="phone" aria-hidden="true">
+            <div class="screen">
+              <div class="notch"></div>
+              <div class="app-head">
+                <span class="app-brand"><span class="app-logo">A</span>Alerteefy</span>
+                <span class="app-live">Live</span>
+              </div>
+              <div class="alert-card">
+                <div class="alert-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 9v4"/><path d="M12 17h.01"/><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0Z"/></svg></div>
+                <small>New vehicle alert</small>
+                <h4>Your headlights are still on</h4>
+                <p>Someone near your car sent you a heads-up.</p>
+                <div class="alert-actions"><span>View details</span><span>Respond</span></div>
+              </div>
+              <div class="app-list">
+                <h5>Recent activity</h5>
+                <div class="list-item">
+                  <span class="list-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 20H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h4"/><path d="M13 4h6a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-6"/><path d="M13 12h-2"/></svg></span>
+                  <span><b>Parking alert</b><small>Someone needs access</small></span>
+                </div>
+                <div class="list-item">
+                  <span class="list-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 9v4"/><path d="M12 17h.01"/><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0Z"/></svg></span>
+                  <span><b>Safety alert</b><small>Possible damage reported</small></span>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="sticker-float" aria-hidden="true">
+            <div class="sticker">
+              <strong>Alerteefy</strong>
+              <em>SCAN TO ALERT OWNER</em>
+              <span class="qr"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Value strip -->
+    <div class="value-strip">
+      <div class="container value-row">
+        <div class="value-cell"><span class="vi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2 4 5v6c0 5 3.4 8 8 9 4.6-1 8-4 8-9V5l-8-3Z"/></svg></span>Private contact</div>
+        <div class="value-cell"><span class="vi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 3 14h7l-1 8 10-12h-7l1-8Z"/></svg></span>Fast setup</div>
+        <div class="value-cell"><span class="vi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 17h14M5 17a2 2 0 0 1-2-2v-3l2-5a2 2 0 0 1 2-1h8a2 2 0 0 1 2 1l2 5v3a2 2 0 0 1-2 2M7 17v2M17 17v2"/><circle cx="7.5" cy="14.5" r="1"/><circle cx="16.5" cy="14.5" r="1"/></svg></span>Cars &amp; bikes</div>
+        <div class="value-cell"><span class="vi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.7 21a2 2 0 0 1-3.4 0"/></svg></span>Real-time alerts</div>
+      </div>
+    </div>
+
+    <!-- Problem -->
+    <section class="section" id="why">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="eyebrow">The problem Alerteefy solves</span>
+          <h2>When something happens to your parked vehicle, how will anyone reach you?</h2>
+          <p>Leaving your number on the dashboard exposes you. Leaving nothing means a small issue becomes a costly, stressful one. Alerteefy gives helpful people a safe way to reach you.</p>
+        </div>
+        <div class="problem-grid">
+          <article class="p-card reveal">
+            <div class="p-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 20H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h4"/><path d="M13 4h6a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-6"/><path d="M11 12h2"/></svg></div>
+            <h3>Blocking access</h3>
+            <p>Your car is blocking a gate, driveway, loading area, or another vehicle that needs to move.</p>
+          </article>
+          <article class="p-card reveal">
+            <div class="p-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></div>
+            <h3>Lights left on</h3>
+            <p>Someone spots your headlights or interior lights on before you return to a flat battery.</p>
+          </article>
+          <article class="p-card reveal">
+            <div class="p-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 9v4"/><path d="M12 17h.01"/><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0Z"/></svg></div>
+            <h3>Damage or danger</h3>
+            <p>A window is open, damage is visible, or suspicious activity is happening near your vehicle.</p>
+          </article>
+          <article class="p-card reveal">
+            <div class="p-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 17h4V5H2v12h3"/><path d="M20 17h2v-3.34a4 4 0 0 0-1.17-2.83L19 9h-5v8h1"/><circle cx="7.5" cy="17.5" r="2.5"/><circle cx="17.5" cy="17.5" r="2.5"/></svg></div>
+            <h3>Being towed</h3>
+            <p>Your vehicle is clamped, about to be towed, or needs urgent attention while you’re away.</p>
+          </article>
+        </div>
+        <div class="solution-banner reveal">
+          <div>
+            <h3>Alerteefy gives your vehicle a private way to reach you.</h3>
+            <p>One scan sends the right alert to you — without ever putting your personal number on public display.</p>
+          </div>
+          <span class="badge">Scan • Alert • Respond</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- How -->
+    <section class="section how-section" id="how">
+      <div class="container">
+        <div class="section-head center reveal">
+          <span class="eyebrow">How it works</span>
+          <h2>Set it up once. Stay reachable every time you park.</h2>
+          <p>Understand it in three seconds. Set it up in three simple steps.</p>
+        </div>
+        <div class="steps">
+          <article class="step reveal">
+            <div class="step-no">1</div>
+            <h3>Order your unique QR tag</h3>
+            <p>We deliver your Alerteefy sticker with its own unique QR code, ready to be linked to your vehicle.</p>
+          </article>
+          <article class="step reveal">
+            <div class="step-no">2</div>
+            <h3>Activate &amp; stick it on</h3>
+            <p>Open the Alerteefy app, add your vehicle, activate the tag, and place it inside your windscreen.</p>
+          </article>
+          <article class="step reveal">
+            <div class="step-no">3</div>
+            <h3>Get alerted when it matters</h3>
+            <p>When someone scans your tag and picks the issue, you get an alert and respond — number never exposed.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Use cases -->
+    <section class="section" id="uses" style="padding-top:0">
+      <div class="container usecases">
+        <article class="uc-main reveal">
+          <span class="eyebrow">Real-life use cases</span>
+          <h3>Useful before a small problem becomes a big one.</h3>
+          <p>From a parking obstruction to an urgent safety concern, Alerteefy creates a quick, private link between your vehicle and you.</p>
+          <div class="car-scene" aria-hidden="true">
+            <div class="road"></div>
+            <div class="car"><i class="wheel one"></i><i class="wheel two"></i><i class="car-tag"></i></div>
+          </div>
+        </article>
+        <div class="uc-side">
+          <article class="mini-case reveal">
+            <div class="mc-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 3 14h7l-1 8 10-12h-7l1-8Z"/></svg></div>
+            <h3>Lights left on</h3>
+            <p>Get a quick alert before you come back to a dead battery.</p>
+          </article>
+          <article class="mini-case reveal">
+            <div class="mc-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 20H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h4"/><path d="M13 4h6a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-6"/></svg></div>
+            <h3>Parking obstruction</h3>
+            <p>Let someone reach you fast, without seeing your mobile number.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Privacy -->
+    <section class="section privacy-section" id="privacy">
+      <div class="container privacy">
+        <div class="shield-wrap reveal" role="img" aria-label="Privacy shield">
+          <div class="shield"><div class="shield-inner"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg></div></div>
+        </div>
+        <div class="privacy-copy reveal">
+          <span class="eyebrow">Privacy first</span>
+          <h2>Be contactable. Not exposed.</h2>
+          <p>A phone number on your dashboard can be photographed, saved, shared, or misused. Alerteefy lets people send a relevant vehicle alert while keeping your personal number out of sight.</p>
+          <div class="check-list">
+            <div class="check-item"><i class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5 9-11"/></svg></i><span><b>No mobile number on public display</b><small>People reach you through the QR alert flow instead.</small></span></div>
+            <div class="check-item"><i class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5 9-11"/></svg></i><span><b>Choose how you want to be notified</b><small>Keep every vehicle alert organised in one place.</small></span></div>
+            <div class="check-item"><i class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5 9-11"/></svg></i><span><b>Made for drivers, fleets, staff &amp; visitors</b><small>One clear system for both personal and business use.</small></span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Proof -->
+    <section class="section proof-band">
+      <div class="container">
+        <div class="stats">
+          <div class="stat reveal"><b>1</b><span>Unique QR code per vehicle</span></div>
+          <div class="stat reveal"><b>0</b><span>Phone numbers ever shown</span></div>
+          <div class="stat reveal"><b>3</b><span>Taps to send an alert</span></div>
+          <div class="stat reveal"><b>2-in-1</b><span>Covers cars &amp; bikes</span></div>
+        </div>
+        <figure class="quote reveal">
+          <div class="stars" aria-hidden="true">★★★★★</div>
+          <p>“It’s the peace of mind I didn’t know I needed. People can reach me about my car in seconds, and my number stays completely private.”</p>
+          <cite>— Early Alerteefy driver</cite>
+        </figure>
+      </div>
+    </section>
+
+    <!-- Order / conversion -->
+    <section class="order-section section" id="order">
+      <div class="container order-grid">
+        <div class="order-copy reveal">
+          <span class="eyebrow on-light">Order or scale up</span>
+          <h2>Give your vehicle a voice today.</h2>
+          <p>Buy a single sticker now, or request bulk pricing for fleets, dealerships, apartments, workplaces, and partner programmes — all from one place.</p>
+          <ul class="order-benefits">
+            <li><i class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5 9-11"/></svg></i>Unique QR sticker for each vehicle</li>
+            <li><i class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5 9-11"/></svg></i>Simple app activation included</li>
+            <li><i class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5 9-11"/></svg></i>Personal &amp; business options</li>
+            <li><i class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5 9-11"/></svg></i>Support whenever you need it</li>
+          </ul>
+          <div class="product-card">
+            <div class="product-visual">
+              <span class="pop">Most popular</span>
+              <img src="assets/scan-code.png" width="868" height="865" alt="Alerteefy QR sticker with scan-to-alert screen" loading="lazy">
+            </div>
+            <div class="pc-title">Alerteefy Smart QR Sticker</div>
+            <div class="pc-sub">Unique QR vehicle tag + app activation</div>
+            <div class="pc-row">
+              <div class="pc-price">₹499 <small>/ sticker</small></div>
+              <span class="pc-tag">One-time price</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="form-card reveal">
+          <div class="tabs" role="tablist" aria-label="Order options">
+            <button class="tab" id="orderTab" type="button" role="tab" aria-selected="true" aria-controls="orderPanel" data-tab="order">Order Sticker</button>
+            <button class="tab" id="bulkTab" type="button" role="tab" aria-selected="false" aria-controls="bulkPanel" data-tab="bulk">Bulk / Business Enquiry</button>
+          </div>
+
+          <!-- Order panel -->
+          <div class="tab-panel" id="orderPanel" role="tabpanel" aria-labelledby="orderTab">
+            <div class="product-top">
+              <div class="pt-visual"><img src="assets/scan-code.png" width="868" height="865" alt="Alerteefy QR sticker" loading="lazy"></div>
+              <div class="pt-meta">
+                <small>Alerteefy smart QR sticker</small>
+                <h3 id="productName">Car QR Sticker</h3>
+                <div class="unit" id="unitPrice">₹499</div>
+                <div class="unit-note">One-time payment per sticker</div>
+              </div>
+            </div>
+
+            <span class="field-label">Choose your vehicle</span>
+            <div class="options" role="group" aria-label="Sticker type">
+              <button class="opt active" type="button" data-product="car" data-label="Car QR Sticker" data-price="499">Car<small>₹499</small></button>
+              <button class="opt" type="button" data-product="bike" data-label="Bike QR Sticker" data-price="499">Bike<small>₹499</small></button>
+              <button class="opt" type="button" data-product="combo" data-label="Car + Bike Combo" data-price="899">Car + Bike<small>₹899</small></button>
+            </div>
+
+            <div class="order-controls">
+              <div>
+                <span class="field-label">Quantity</span>
+                <div class="qty">
+                  <button id="qtyMinus" type="button" aria-label="Decrease quantity">−</button>
+                  <output id="qtyOutput" aria-live="polite">1</output>
+                  <button id="qtyPlus" type="button" aria-label="Increase quantity">+</button>
+                </div>
+              </div>
+              <div class="order-total"><small>Order total</small><strong id="orderTotal">₹499</strong></div>
+            </div>
+
+            <button class="btn btn-primary wide" id="orderButton" type="button">Order sticker now <span class="arrow" aria-hidden="true">→</span></button>
+            <p class="secure-note"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>Secure checkout — connect your payment gateway before launch</p>
+          </div>
+
+          <!-- Bulk panel -->
+          <div class="tab-panel" id="bulkPanel" role="tabpanel" aria-labelledby="bulkTab" hidden>
+            <div class="bulk-head">
+              <div><h3>Get tailored bulk pricing.</h3><p>Tell us what you need and our team will prepare the right rollout and pricing.</p></div>
+              <div class="bulk-badge">10+ vehicles<br>Custom pricing</div>
+            </div>
+            <form id="bulkForm" novalidate>
+              <div class="form-grid">
+                <div class="field"><label for="bulkName">Your name <span class="req">*</span></label><input id="bulkName" name="name" autocomplete="name" required placeholder="Full name"></div>
+                <div class="field"><label for="bulkCompany">Business / organisation <span class="req">*</span></label><input id="bulkCompany" name="company" autocomplete="organization" required placeholder="Company name"></div>
+                <div class="field"><label for="bulkEmail">Work email <span class="req">*</span></label><input id="bulkEmail" name="email" type="email" inputmode="email" autocomplete="email" required placeholder="name@company.com"></div>
+                <div class="field"><label for="bulkPhone">Phone <span class="req">*</span></label><input id="bulkPhone" name="phone" type="tel" inputmode="tel" autocomplete="tel" required placeholder="Contact number"></div>
+                <div class="field"><label for="bulkVehicles">Number of vehicles</label><select id="bulkVehicles" name="vehicles"><option>10–49</option><option>50–99</option><option>100–499</option><option>500+</option></select></div>
+                <div class="field"><label for="bulkType">I am enquiring for</label><select id="bulkType" name="type"><option>Fleet or business</option><option>Apartment or community</option><option>Dealership</option><option>Reseller or partner</option><option>Other</option></select></div>
+                <div class="field full"><label for="bulkMessage">Requirements</label><textarea id="bulkMessage" name="message" placeholder="Quantity, locations, timing, branding, or rollout needs"></textarea></div>
+              </div>
+              <button class="btn btn-primary wide" type="submit">Request bulk pricing <span class="arrow" aria-hidden="true">→</span></button>
+              <p class="secure-note">Mockup form — ready to connect to your CRM or lead pipeline</p>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- App -->
+    <section class="section app-section">
+      <div class="container app-card">
+        <div class="app-copy reveal">
+          <span class="eyebrow">Stay in control</span>
+          <h2>Manage your vehicles &amp; alerts in one app.</h2>
+          <p>Activate stickers, organise your vehicles, and see the alerts that need your attention — all in the Alerteefy app.</p>
+          <div class="app-links">
+            <a class="store-btn" href="https://play.google.com/store/apps/details?id=com.alerteefy" aria-label="Get Alerteefy on Google Play">
+              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M3.6 2.3a1 1 0 0 0-.6.9v17.6a1 1 0 0 0 .6.9l10.1-9.7L3.6 2.3Z" fill="#cdff3a"/><path d="m16.9 8.5-2.6 2.5 2.6 2.5 3.4-1.9c.8-.5.8-1.6 0-2.1l-3.4-1Z" fill="#cdff3a"/><path d="m13.7 12-9.5 9.1 12.7-7.6L13.7 12Z" fill="#a6af9c"/><path d="M4.2 2.9 13.7 12l3.2-3-12.7-6.1Z" fill="#f5f8ef"/></svg>
+              <span><small>Get it on</small><b>Google Play</b></span>
+            </a>
+            <a class="store-btn" href="https://apps.apple.com/in/app/alerteefy/id6744931435" aria-label="Download Alerteefy on the App Store">
+              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M16.5 12.6c0-2 1.6-3 1.7-3-1-1.3-2.4-1.5-2.9-1.6-1.2-.1-2.4.7-3 .7s-1.5-.7-2.6-.7c-1.3 0-2.6.8-3.3 2-1.4 2.4-.4 6 1 8 .7 1 1.5 2 2.5 2s1.4-.6 2.6-.6 1.5.6 2.6.6 1.7-.9 2.3-1.9c.7-1 1-2 1-2.1-.1 0-2.2-.8-2.2-3.1Z"/><path d="M14.7 6.2c.5-.7.9-1.6.8-2.6-.8 0-1.8.6-2.3 1.2-.5.6-1 1.5-.8 2.4.9.1 1.8-.4 2.3-1Z"/></svg>
+              <span><small>Download on the</small><b>App Store</b></span>
+            </a>
+          </div>
+        </div>
+        <div class="app-visual">
+          <img src="assets/app-mockup.png" width="3300" height="2600" alt="Alerteefy app interface showing vehicle alerts" loading="lazy" decoding="async">
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="section" id="faq">
+      <div class="container faq-grid">
+        <div class="faq-intro reveal">
+          <span class="eyebrow">Common questions</span>
+          <h2>Everything you need before ordering.</h2>
+          <p>Clear answers for personal buyers and organisations considering a larger rollout.</p>
+        </div>
+        <div class="faq-list reveal">
+          <details open><summary>What does the Alerteefy sticker do?<span class="ic" aria-hidden="true"></span></summary><p>It gives your vehicle a unique QR contact point. Anyone can scan it, choose why your vehicle needs attention, and send you an alert — without ever seeing your phone number.</p></details>
+          <details><summary>Will the person scanning see my number?<span class="ic" aria-hidden="true"></span></summary><p>No. Alerteefy is built so people can alert you without your personal number being displayed on the vehicle.</p></details>
+          <details><summary>Does the scanner need the app?<span class="ic" aria-hidden="true"></span></summary><p>The QR code is designed to start the alert flow from a standard phone camera. Only you, the owner, use the Alerteefy app to receive and manage alerts.</p></details>
+          <details><summary>Can I order for a fleet or business?<span class="ic" aria-hidden="true"></span></summary><p>Yes. Choose the “Bulk / Business Enquiry” tab to request tailored pricing for fleets, dealerships, buildings, workplaces, and partner programmes.</p></details>
+          <details><summary>Where should I place the sticker?<span class="ic" aria-hidden="true"></span></summary><p>Place it in the recommended visible spot — usually inside the windscreen — where it can be scanned without obstructing the driver. Full installation guidance ships with the product.</p></details>
+        </div>
+      </div>
+    </section>
+
+    <!-- Final CTA -->
+    <section class="final-cta">
+      <div class="container">
+        <h2>Don’t just park it. Make sure your vehicle can reach you.</h2>
+        <p>Order an Alerteefy Smart QR Sticker today, or talk to us about a larger rollout — both start in one simple place.</p>
+        <div class="final-actions">
+          <a class="btn btn-primary" href="#order" data-open-tab="order">Order a sticker <span class="arrow" aria-hidden="true">→</span></a>
+          <a class="btn btn-ghost" href="#order" data-open-tab="bulk">Request bulk pricing</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <div class="footer-top">
+        <a class="brand" href="#top"><img src="assets/alerteefy-logo.webp" width="256" height="75" alt="Alerteefy"></a>
+        <nav class="footer-links" aria-label="Footer">
+          <a href="https://alerteefy.com/about-us/">About Us</a>
+          <a href="https://alerteefy.com/faqs/">FAQs</a>
+          <a href="https://alerteefy.com/contact-us/">Contact</a>
+          <a href="https://alerteefy.com/privacy-policy">Privacy</a>
+          <a href="https://alerteefy.com/terms-and-conditions">Terms</a>
+        </nav>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2026 Alerteefy. All rights reserved.</span>
+        <span>A Sailax product</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Mobile sticky CTA -->
+  <div class="mobile-bar">
+    <a class="btn btn-ghost" href="#order" data-open-tab="bulk">Bulk</a>
+    <a class="btn btn-primary" href="#order" data-open-tab="order">Order — ₹499</a>
+  </div>
+
+  <!-- Toast -->
+  <div class="toast" id="toast" role="status" aria-live="polite">
+    <span class="ti"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5 9-11"/></svg></span>
+    <span id="toastMsg">Captured in this mockup.</span>
+  </div>
+
+  <!-- Checkout modal -->
+  <div class="modal" id="checkoutModal" role="dialog" aria-modal="true" aria-labelledby="checkoutTitle">
+    <div class="modal-card">
+      <div class="modal-head">
+        <div><h3 id="checkoutTitle">Complete your order</h3><p>Enter your details, then continue to secure payment.</p></div>
+        <button class="modal-close" id="modalClose" type="button" aria-label="Close checkout">×</button>
+      </div>
+      <div class="order-summary">
+        <div><b id="modalProduct">Car QR Sticker</b><small id="modalQty">Quantity: 1</small></div>
+        <div class="os-price" id="modalTotal">₹499</div>
+      </div>
+      <form id="checkoutForm" novalidate>
+        <div class="form-grid">
+          <div class="field"><label for="coName">Full name <span class="req">*</span></label><input id="coName" name="name" autocomplete="name" required placeholder="Your full name"></div>
+          <div class="field"><label for="coPhone">Phone <span class="req">*</span></label><input id="coPhone" name="phone" type="tel" inputmode="tel" autocomplete="tel" required placeholder="Your phone number"></div>
+          <div class="field full"><label for="coEmail">Email <span class="req">*</span></label><input id="coEmail" name="email" type="email" inputmode="email" autocomplete="email" required placeholder="you@example.com"></div>
+          <div class="field full"><label for="coAddress">Delivery address <span class="req">*</span></label><textarea id="coAddress" name="address" autocomplete="street-address" required placeholder="House / flat, street, city, state and PIN code"></textarea></div>
+        </div>
+        <button class="btn btn-primary wide" type="submit">Continue to secure payment <span class="arrow" aria-hidden="true">→</span></button>
+        <p class="secure-note">Mockup checkout — connect your payment gateway before launch</p>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      "use strict";
+
+      // ---- Header scroll state ----
+      var header = document.getElementById("siteHeader");
+      var onScroll = function () { header.classList.toggle("scrolled", window.scrollY > 12); };
+      onScroll();
+      window.addEventListener("scroll", onScroll, { passive: true });
+
+      // ---- Tabs ----
+      var tabButtons = Array.prototype.slice.call(document.querySelectorAll(".tab"));
+      var panels = { order: document.getElementById("orderPanel"), bulk: document.getElementById("bulkPanel") };
+      function showTab(name) {
+        if (!panels[name]) return;
+        tabButtons.forEach(function (b) { b.setAttribute("aria-selected", String(b.dataset.tab === name)); });
+        Object.keys(panels).forEach(function (k) { panels[k].hidden = k !== name; });
+        if (typeof window.fbq === "function") window.fbq("trackCustom", name === "bulk" ? "BulkPricingView" : "OrderView");
+      }
+      tabButtons.forEach(function (b) { b.addEventListener("click", function () { showTab(b.dataset.tab); }); });
+      Array.prototype.slice.call(document.querySelectorAll("[data-open-tab]")).forEach(function (link) {
+        link.addEventListener("click", function () { showTab(link.dataset.openTab); });
+      });
+
+      // ---- Product / quantity ----
+      var options = Array.prototype.slice.call(document.querySelectorAll(".opt"));
+      var els = {
+        name: document.getElementById("productName"),
+        unit: document.getElementById("unitPrice"),
+        total: document.getElementById("orderTotal"),
+        qtyOut: document.getElementById("qtyOutput"),
+        mProduct: document.getElementById("modalProduct"),
+        mQty: document.getElementById("modalQty"),
+        mTotal: document.getElementById("modalTotal")
+      };
+      var state = { label: "Car QR Sticker", price: 499, qty: 1 };
+      function money(v) { return "₹" + v.toLocaleString("en-IN"); }
+      function render() {
+        els.name.textContent = state.label;
+        els.unit.textContent = money(state.price);
+        els.qtyOut.textContent = state.qty;
+        els.total.textContent = money(state.price * state.qty);
+        els.mProduct.textContent = state.label;
+        els.mQty.textContent = "Quantity: " + state.qty;
+        els.mTotal.textContent = money(state.price * state.qty);
+      }
+      options.forEach(function (opt) {
+        opt.addEventListener("click", function () {
+          options.forEach(function (o) { o.classList.remove("active"); });
+          opt.classList.add("active");
+          state.label = opt.dataset.label;
+          state.price = Number(opt.dataset.price);
+          render();
+        });
+      });
+      document.getElementById("qtyMinus").addEventListener("click", function () { state.qty = Math.max(1, state.qty - 1); render(); });
+      document.getElementById("qtyPlus").addEventListener("click", function () { state.qty = Math.min(99, state.qty + 1); render(); });
+
+      // ---- Modal ----
+      var modal = document.getElementById("checkoutModal");
+      var closeBtn = document.getElementById("modalClose");
+      var lastFocus = null;
+      function openModal() {
+        render();
+        lastFocus = document.activeElement;
+        modal.classList.add("open");
+        document.body.classList.add("no-scroll");
+        closeBtn.focus();
+        if (typeof window.fbq === "function") window.fbq("track", "InitiateCheckout");
+      }
+      function closeModal() {
+        modal.classList.remove("open");
+        document.body.classList.remove("no-scroll");
+        if (lastFocus && lastFocus.focus) lastFocus.focus();
+      }
+      document.getElementById("orderButton").addEventListener("click", openModal);
+      closeBtn.addEventListener("click", closeModal);
+      modal.addEventListener("click", function (e) { if (e.target === modal) closeModal(); });
+      document.addEventListener("keydown", function (e) { if (e.key === "Escape" && modal.classList.contains("open")) closeModal(); });
+
+      // ---- Toast ----
+      var toast = document.getElementById("toast");
+      var toastMsg = document.getElementById("toastMsg");
+      var toastTimer;
+      function showToast(msg) {
+        toastMsg.textContent = msg;
+        toast.classList.add("show");
+        window.clearTimeout(toastTimer);
+        toastTimer = window.setTimeout(function () { toast.classList.remove("show"); }, 3800);
+      }
+
+      // ---- Forms ----
+      function validate(form) {
+        var ok = true, first = null;
+        Array.prototype.slice.call(form.querySelectorAll("[required]")).forEach(function (f) {
+          var valid = f.value.trim() !== "" && (f.type !== "email" || /.+@.+\..+/.test(f.value));
+          f.classList.toggle("invalid", !valid);
+          f.setAttribute("aria-invalid", String(!valid));
+          if (!valid && !first) first = f;
+          if (!valid) ok = false;
+        });
+        if (first) first.focus();
+        return ok;
+      }
+      // Clear the invalid flag as soon as the user starts fixing the field
+      Array.prototype.slice.call(document.querySelectorAll("input[required], textarea[required]")).forEach(function (f) {
+        f.addEventListener("input", function () {
+          if (f.classList.contains("invalid") && f.value.trim() !== "") {
+            f.classList.remove("invalid");
+            f.setAttribute("aria-invalid", "false");
+          }
+        });
+      });
+      document.getElementById("checkoutForm").addEventListener("submit", function (e) {
+        e.preventDefault();
+        if (!validate(this)) return;
+        closeModal();
+        showToast("Order captured in the mockup. Connect your payment gateway before launch.");
+        if (typeof window.fbq === "function") window.fbq("track", "Purchase");
+        this.reset();
+      });
+      document.getElementById("bulkForm").addEventListener("submit", function (e) {
+        e.preventDefault();
+        if (!validate(this)) return;
+        showToast("Bulk enquiry captured. Connect this form to your CRM before launch.");
+        if (typeof window.fbq === "function") window.fbq("track", "Lead");
+        this.reset();
+      });
+
+      // ---- Reveal on scroll ----
+      var reveals = Array.prototype.slice.call(document.querySelectorAll(".reveal"));
+      if ("IntersectionObserver" in window && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+        var io = new IntersectionObserver(function (entries) {
+          entries.forEach(function (en) {
+            if (en.isIntersecting) { en.target.classList.add("in"); io.unobserve(en.target); }
+          });
+        }, { threshold: 0.12, rootMargin: "0px 0px -40px 0px" });
+        reveals.forEach(function (el) { io.observe(el); });
+      } else {
+        reveals.forEach(function (el) { el.classList.add("in"); });
+      }
+
+      render();
+    })();
+  </script>
+</body>
+</html>
